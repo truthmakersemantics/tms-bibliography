@@ -117,6 +117,16 @@ references:
   title: Negative events and compositional semantics
   type: article-journal
 - author:
+  - family: Berardi Gili
+    given: Pietro
+  container-title: The Review of Symbolic Logic
+  doi: 10.1017/S1755020326101154
+  id: "TMS:BERTML"
+  issued: 2026
+  keyword: modal logic, exact truthmakers
+  title: The modal logic of exact equivalence
+  type: article-journal
+- author:
   - family: Brandom
     given: Robert
   container-title: Topoi

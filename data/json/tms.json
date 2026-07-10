@@ -217,6 +217,27 @@
     "type": "article-journal"
   },
   {
+    "DOI": "10.1017/S1755020326101154",
+    "author": [
+      {
+        "family": "Berardi Gili",
+        "given": "Pietro"
+      }
+    ],
+    "container-title": "The Review of Symbolic Logic",
+    "id": "TMS:BERTML",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "keyword": "modal logic, exact truthmakers",
+    "title": "The modal logic of exact equivalence",
+    "type": "article-journal"
+  },
+  {
     "DOI": "10.1007/s11245-026-10401-w",
     "author": [
       {
@@ -1382,7 +1403,7 @@
     "volume": "43"
   },
   {
-    "URL": "\n         http://www.illc.uva.nl/Research/Publications/Reports/MoL-2016-24.text.pdf\n         ",
+    "URL": " http://www.illc.uva.nl/Research/Publications/Reports/MoL-2016-24.text.pdf ",
     "author": [
       {
         "family": "Gioulatou",
