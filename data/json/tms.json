@@ -2983,6 +2983,27 @@
     "type": "article-journal"
   },
   {
+    "DOI": "10.1007/s10670-026-01154-4",
+    "author": [
+      {
+        "family": "Sijuwade",
+        "given": "Joshua"
+      }
+    ],
+    "container-title": "Erkenntnis",
+    "id": "TMS:SIJFM",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "keyword": "exact truthmakers, counterfactuals",
+    "title": "Fragmentalist molinism",
+    "type": "article-journal"
+  },
+  {
     "DOI": "10.1007/s10670-023-00754-8",
     "author": [
       {

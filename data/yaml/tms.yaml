@@ -1598,6 +1598,16 @@ references:
   title: What the states of truthmaker semantics could (not) be
   type: article-journal
 - author:
+  - family: Sijuwade
+    given: Joshua
+  container-title: Erkenntnis
+  doi: 10.1007/s10670-026-01154-4
+  id: "TMS:SIJFM"
+  issued: 2026
+  keyword: exact truthmakers, counterfactuals
+  title: Fragmentalist molinism
+  type: article-journal
+- author:
   - family: Spolaore
     given: Giuseppe
   - family: Iaquinto
