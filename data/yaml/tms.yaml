@@ -751,6 +751,16 @@ references:
   url: "http://www.jstor.org/stable/4319572"
   volume: 43
 - author:
+  - family: Freiles
+    given: Antonio
+  container-title: Erkenntnis
+  doi: 10.1007/s10670-026-01134-8
+  id: "TMS:FRETTA"
+  issued: 2026
+  keyword: exact truthmakers, metaphysics
+  title: The truthmaking account of ontological dependence
+  type: article-journal
+- author:
   - family: Gioulatou
     given: Iliana
   genre: Master's thesis

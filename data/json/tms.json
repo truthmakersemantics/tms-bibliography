@@ -1403,6 +1403,27 @@
     "volume": "43"
   },
   {
+    "DOI": "10.1007/s10670-026-01134-8",
+    "author": [
+      {
+        "family": "Freiles",
+        "given": "Antonio"
+      }
+    ],
+    "container-title": "Erkenntnis",
+    "id": "TMS:FRETTA",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "keyword": "exact truthmakers, metaphysics",
+    "title": "The truthmaking account of ontological dependence",
+    "type": "article-journal"
+  },
+  {
     "URL": " http://www.illc.uva.nl/Research/Publications/Reports/MoL-2016-24.text.pdf ",
     "author": [
       {
