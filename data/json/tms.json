@@ -319,9 +319,8 @@
         "given": "Robin"
       },
       {
-        "dropping-particle": "de",
         "family": "Paiva",
-        "given": "Valeria"
+        "given": "Valeria de"
       },
       {
         "family": "Moss",
@@ -2981,6 +2980,29 @@
     "title": "Truthmaking for meinongians",
     "type": "article-journal",
     "volume": "200"
+  },
+  {
+    "DOI": "10.2143/LEA.269.0.3295545",
+    "author": [
+      {
+        "family": "Sendłak",
+        "given": "Maciej"
+      }
+    ],
+    "container-title": "Logique Et Analyse",
+    "id": "TMS:SENTSA",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "keyword": "metaphysics, exact truthmakers",
+    "page": "1-16",
+    "title": "Truthmaker semantics and the problem of counterpossibles",
+    "type": "article-journal",
+    "volume": "269"
   },
   {
     "DOI": "10.1007/s11245-024-10106-y",

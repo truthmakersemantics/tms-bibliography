@@ -1598,6 +1598,18 @@ references:
   type: article-journal
   volume: 200
 - author:
+  - family: Sendłak
+    given: Maciej
+  container-title: Logique Et Analyse
+  doi: 10.2143/LEA.269.0.3295545
+  id: "TMS:SENTSA"
+  issued: 2026
+  keyword: metaphysics, exact truthmakers
+  page: 1-16
+  title: Truthmaker semantics and the problem of counterpossibles
+  type: article-journal
+  volume: 269
+- author:
   - family: Silva
     given: Francisca
   container-title: Topoi
