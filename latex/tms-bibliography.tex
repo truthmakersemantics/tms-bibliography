@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\input{theme.tex}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage[
+  authordate,
+  backend=biber,
+  giveninits=false,
+  maxbibnames=99,
+  dashed=false,
+  doi=true,
+  url=true,
+  isbn=false
+]{biblatex-chicago}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\addbibresource{tms.bib}
+\input{statistics.tex}
+\hypersetup{colorlinks=true, allcolors=ThemeBlue,
+  pdftitle={Truthmaker Semantics Bibliography}}
+\urlstyle{same}
+\raggedbottom
+\setlength{\bibitemsep}{0.6\baselineskip}
+\setlength{\bibhang}{1.5em}
+\setlength{\emergencystretch}{2em}
+\DeclareFieldFormat{eid}{Article~#1}
+\DefineBibliographyStrings{english}{mathesis={Master's thesis}}
+\AtBeginBibliography{\raggedright\interlinepenalty=10000\relax}
+\AtEveryBibitem{%
+  \iffieldundef{doi}{}{\clearfield{url}\clearfield{urldate}}%
+  % The key comes from BibLaTeX, with no added field or change to Chicago's style.
+  \printtext{\mbox{\footnotesize\ttfamily\color{ThemeBlue}[\thefield{entrykey}]\hspace{0.75em}}}%
+}
+
+\begin{document}
+\noindent{\large\ttfamily\color{ThemeBlue}tms.bib}\par
+\smallskip
+\noindent{\LARGE Truthmaker Semantics Bibliography}\par
+\medskip
+\noindent\PublicationCount\ publications\enspace\textcolor{ThemeMuted}{\textbar}\enspace
+Compiled \today.\par
+\smallskip
+\noindent\href{https://truthmakersemantics.github.io/publications/}{truthmakersemantics.github.io/publications/}\par
+\bigskip
+\noindent\includegraphics[width=\linewidth]{frequency.pdf}\par
+\smallskip
+\noindent{\small\color{ThemeMuted}%
+Counts by the publication year recorded in this bibliography.
+\ifnum\ProvisionalCount>0
+  Pale bars show the current year (\CurrentYear) and later publication dates.
+\fi
+\ifnum\UndatedCount>0
+  \UndatedCount\ undated entries are included in the total but omitted from the plot.
+\fi
+\par}
+\bigskip
+\noindent{\Large Bibliography}\par
+\medskip
+\nocite{*}
+\printbibliography[heading=none]
+\end{document}

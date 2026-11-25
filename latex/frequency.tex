@@ -1,0 +1,30 @@
+\documentclass[border=2pt]{standalone}
+\input{theme.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{statistics.tex}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=165mm, height=59mm,
+  ybar, bar width=\BarWidth pt,
+  xmin=\YearMin, xmax=\YearMax, ymin=0, ymax=\CountMax,
+  xtick={\YearTicks}, ytick={\CountTicks},
+  scaled ticks=false,
+  tick label style={font=\small, color=ThemeMuted, /pgf/number format/1000 sep={}},
+  label style={font=\small, color=ThemeMuted},
+  ylabel={Publications}, xlabel={Publication year},
+  axis lines=left, axis line style={ThemeRule},
+  tick style={ThemeRule}, ymajorgrids, grid style={ThemeRule},
+  enlarge x limits=false, clip=false,
+]
+\addplot[fill=ThemeBlue, draw=none, bar shift=0pt]
+  coordinates {\AnnualCoordinates};
+\ifnum\ProvisionalCount>0
+  \addplot[fill=ThemeBlue!40, draw=none, bar shift=0pt]
+    coordinates {\ProvisionalCoordinates};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{document}

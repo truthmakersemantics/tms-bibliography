@@ -1,5 +1,4 @@
-tags
-.tmuxp.yaml
-*.pdf
-Session.vim
-pdf
+/build/
+/dist/*
+!/dist/tms.bib
+__pycache__/

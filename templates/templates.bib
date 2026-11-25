@@ -1,101 +1,217 @@
-@article{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
+% Copy ONE example into data/tms.bib; replace its key and all placeholders.
+% Keys below are schematic. See citation-keys.md and README.md in this folder.
+% Required-field comments define the project checks. Other fields are optional:
+% omit them when unavailable. Prefer a bare DOI; otherwise give a full URL.
+% DOI review comments go outside entries and name the entry's citation key.
+% Use no-doi only after checking that no DOI exists; keep a URL when available.
+% Use skip-author only for a confirmed registry error; title/DOI checks still run.
+% Examples follow the entry templates below. See README.md for details.
+% All entries need keywords; vocabulary and inclusion policy are in ../README.md.
+
+% Required article: author, year, title, journal, keywords
+% Paginated article. Omit unassigned volume, issue and pagination.
+@article{TMS:EXAART,
+  author       = {<Last, First and Last, First>},
   year         = {<YYYY>},
-  title        = {<Title in Title Case>},
+  title        = {<Title>},
   journal      = {<Journal title>},
   volume       = {<Volume>},
   number       = {<Issue>},
-  pages        = {<pp--pp>},
-  doi          = {<e.g. 10.1000/xyz123>},
+  pages        = {<First--last>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
 }
-@book{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
+
+% Article number: use eid, not pages.
+@article{TMS:EXAEID,
+  author       = {<Last, First and Last, First>},
   year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  publisher    = {<Publisher>},
-  address      = {<City, Country>},
-  doi          = {<e.g. 10.1000/xyz123>}
-}
-@booklet{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  howpublished = {<Publisher>}
-}
-@inbook{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  booktitle    = {<Booktitle in Title Case>},
-  pages        = {<pp--pp>},
-  editor       = {<Last, First and Last, First and ...>},
-  publisher    = {<Publisher>},
-  address      = {<City, Country>}
-}
-@incollection{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  booktitle    = {<Booktitle in Title Case>},
-  pages        = {<pp--pp>},
-  editor       = {<Last, First and Last, First and ...>},
-  publisher    = {<Publisher>},
-  address      = {<City, Country>},
-}
-@inproceedings{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  series       = {<Series>},
-  booktitle    = {<Booktitle in Title Case>},
-  pages        = {<pp--pp>},
-  editor       = {<Last, First and Last, First and ...>},
-  publisher    = {<Publisher>},
-  address      = {<City, Country>},
-}
-@mastersthesis{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  school       = {<University>},
-  address      = {<City, Country>},
-}
-@misc{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  howpublished = {<Publisher>},
-  note	       = {Note}
-}
-@phdthesis{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  school       = {<University>},
-  address      = {<City, Country>},
-}
-@proceedings{TMS:ABCDEF,
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  series       = {<Series>},
-  title        = {<Title in Title Case>},
-  pages        = {<pp--pp>},
-  editor       = {<Last, First and Last, First and ...>},
-  publisher    = {<Publisher>},
-  address      = {<City, Country>},
-}
-@techreport{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
-  year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  series       = {<Series>},
-  institution  = {Institution},
+  title        = {<Title>},
+  journal      = {<Journal title>},
+  volume       = {<Volume>},
   number       = {<Issue>},
-  address      = {<City, Country>}
+  eid          = {<Article number>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
 }
-@unpublished{TMS:ABCDEF,
-  author       = {<Last, First and Last, First and ...>},
+
+% Online-first: keep the known publication year; do not invent issue details.
+@article{TMS:EXAONL,
+  author       = {<Last, First and Last, First>},
   year         = {<YYYY>},
-  title        = {<Title in Title Case>},
-  url          = {<https://...>},
+  title        = {<Title>},
+  journal      = {<Journal title>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
 }
+
+% Accepted but undated: pubstate = inpress permits omission of year.
+@article{TMS:EXAACC,
+  author       = {<Last, First and Last, First>},
+  title        = {<Title>},
+  journal      = {<Journal title>},
+  pubstate     = {inpress},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required book: author, year, title, publisher, keywords
+% Authored book. Omit edition for the first edition.
+@book{TMS:EXABOO,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  edition      = {<Edition number>},
+  publisher    = {<Publisher>},
+  address      = {<City, Country>},
+  isbn         = {<ISBN>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required collection: editor, year, title, publisher, keywords
+% An edited volume as a whole; use incollection for a contribution.
+@collection{TMS:EXACOL,
+  editor       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  publisher    = {<Publisher>},
+  address      = {<City, Country>},
+  isbn         = {<ISBN>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required inbook: author, year, title, booktitle, publisher, keywords
+% Part of an authored book. Omit bookauthor when identical to author.
+@inbook{TMS:EXAIBO,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  bookauthor   = {<Last, First>},
+  booktitle    = {<Book title>},
+  pages        = {<First--last>},
+  publisher    = {<Publisher>},
+  address      = {<City, Country>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required incollection: author, year, title, booktitle, publisher, keywords
+% Contribution to an edited collection.
+@incollection{TMS:EXAICO,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  booktitle    = {<Book title>},
+  editor       = {<Last, First and Last, First>},
+  pages        = {<First--last>},
+  publisher    = {<Publisher>},
+  address      = {<City, Country>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required inproceedings: author, year, title, booktitle, publisher, keywords
+% Contribution to conference proceedings.
+@inproceedings{TMS:EXAIPR,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  booktitle    = {<Book title>},
+  editor       = {<Last, First and Last, First>},
+  series       = {<Series>},
+  pages        = {<First--last>},
+  publisher    = {<Publisher>},
+  address      = {<City, Country>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required proceedings: editor, year, title, publisher, keywords
+% Proceedings volume as a whole.
+@proceedings{TMS:EXAPRO,
+  editor       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  series       = {<Series>},
+  publisher    = {<Publisher>},
+  address      = {<City, Country>},
+  isbn         = {<ISBN>},
+  doi          = {<10.xxxx/suffix>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required mastersthesis: author, year, title, school, keywords
+@mastersthesis{TMS:EXAMAS,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  school       = {<University>},
+  address      = {<City, Country>},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required phdthesis: author, year, title, school, keywords
+@phdthesis{TMS:EXAPHD,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  school       = {<University>},
+  address      = {<City, Country>},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required techreport: author, year, title, institution, keywords
+@techreport{TMS:EXAREP,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  institution  = {<Institution>},
+  number       = {<Report number>},
+  address      = {<City, Country>},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required booklet: author, year, title, keywords
+@booklet{TMS:EXABLE,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  howpublished = {<Publication details>},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required misc: author, year, title, keywords
+@misc{TMS:EXAMIS,
+  author       = {<Last, First and Last, First>},
+  year         = {<YYYY>},
+  title        = {<Title>},
+  howpublished = {<Publication details>},
+  note         = {<Additional information>},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% Required unpublished: author, year, title, note, keywords
+% Use only if the inclusion policy is met (e.g. accepted, venue not yet known).
+% Prefer article + journal when the accepting journal is known.
+@unpublished{TMS:EXAUNP,
+  author       = {<Last, First and Last, First>},
+  title        = {<Title>},
+  pubstate     = {inpress},
+  note         = {<Acceptance or publication details>},
+  url          = {<https://...>},
+  keywords     = {<Keyword, Keyword>},
+}
+
+% DOI review comment examples. Copy only the applicable block and replace its
+% key and reason. Keep the block outside the entry. These are not publications.
+
+@Comment{doi-check: TMS:EXAMAS; no-doi; checked the university repository.}
+
+@Comment{doi-check: TMS:EXAART; skip-author; registry author is incorrect; verified against the publisher.}

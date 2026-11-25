@@ -1,145 +1,126 @@
-# About
+# 📖 tms.bib: A bibliography of truthmaker semantics
 
-This document aims to be a comprehensive bibliography of truthmaker semantics
-in logic, philosophy, and linguistics.[^1]
+This bibliography aims to include every publication on truthmaker semantics
+that meets the criteria below. It covers logic, philosophy and linguistics;
+other disciplines are welcome too. The bibliography is a work in progress,
+and we welcome submissions and corrections.
 
-Even though we _aim_ to be complete, we don't _claim_ to be complete.
-Submissions, suggestions, or the like are very welcome.
+Browse the [publications page](https://truthmakersemantics.github.io/publications/)
+or use the [BibLaTeX database](data/tms.bib). The project also builds a PDF
+bibliography and BibLaTeX, YAML and JSON exports.
 
-Note that the bibliography and this documentation is very much work in progress.
+## Inclusion
 
-## Principles for inclusion
+An entry should be:
 
-To be included in the bibliography a publication should be:
+1. Published or accepted for publication, for example in a peer-reviewed
+   journal, as a book with a reputable publisher, or as a thesis in a university
+   repository.
+2. In English.
+3. About truthmaker semantics or its uses in logic, philosophy or linguistics.
 
-  (1) Published or accepted for publication:
-      - in a peer reviewed journal
-      - as a book with a reputable publisher
-      - as a thesis in a university repository
-      - ...
-  (2) In English.
-  (3) About truthmaker semantics and its uses in logic, philosophy, and 
-      linguistics.
+The third criterion defines the topic. Work on truthmaker metaphysics belongs
+here when it also concerns truthmaker semantics. Borderline cases require
+editorial judgment; we aim to be inclusive.
 
-Among the criteria, (3) is the most significant. It is meant to restrict the
-topic of the bibliography to truthmaker _semantics_ proper and exclude, for
-example, publications on truthmaker _metaphysics_. This is meant to keep the
-bibliography tractable, both in terms of use and maintainability.
+## How the bibliography is compiled
 
-Sometimes, it's not altogether clear whether a given item falls within the scope
-of the bibliography. In such cases, we make editorial decisions but aim to be
-inclusive.
+We have searched [Google Scholar](https://scholar.google.com/),
+[Semantic Scholar](https://www.semanticscholar.org/),
+[Connected Papers](https://www.connectedpapers.com/),
+[Scopus](https://www.scopus.com/) and
+[Web of Science](https://www.webofknowledge.com/) using the terms in
+[data/search-terms.csv](data/search-terms.csv). We also follow references and
+suggestions from researchers.
 
-# Methodology
+We assess relevance from the content of each work. A typical indication of
+exact truthmaker semantics is a clause for conjunction using fusions.
+A more systematic search and update process remains to be developed.
 
-To compile the bibliography, we've relied on the following search engines:
+## Subject classifications
 
-  + [Google Scholar](https://scholar.google.com/)
-  + [Semantic Scholar](https://www.semanticscholar.org/)
-  + [Connected Papers](https://www.connectedpapers.com/)
-  + [Scopus](https://www.scopus.com/)
-  + [Web of Science](https://www.webofknowledge.com/)
+Entries use `keywords` to record disciplines, subdisciplines and core issues.
 
-We've scoured these databases using the search terms provided in
-`data/terms.csv`. Additionally, we've followed up on references and suggestions
-by researchers.
+| Discipline | Subdisciplines |
+| --- | --- |
+| Philosophy | Philosophy of language, mind and science; metaphysics; epistemology |
+| Logic | Modal, conditional, relevant, deontic, epistemic and hyperintensional logic |
+| Linguistics | Subdisciplines remain to be defined; contributions are welcome |
 
-In order to determine whether criterion (3) is satisfied, we relied on our own
-expertise. A typical litmus test is the clause for the conjunction operator in
-terms of fusions, which is characteristic of exact truthmaker semantics. 
+Core issues include exact, inexact and loose truthmakers; semantic equivalence;
+analytic containment; content; probabilities; and metaphysical grounding.
+Keep the vocabulary small enough to be useful.
 
-In the future, we'd like to implement a more systematic methodology.
+## Contributing
 
-# Subject classifications
+Edit [data/tms.bib](data/tms.bib). Copy an example from
+[templates/templates.bib](templates/templates.bib) and follow the
+[entry guide](templates/README.md) and [citation-key rules](templates/citation-keys.md).
+Include known publication details and keywords. Use `eid` for article numbers
+and `pages` for pagination.
 
-To facilitate use, items are classified according to the following criteria:
+Include a bare DOI where one exists. If you have checked that a publication has
+no DOI, record that decision in a separate comment block naming its citation
+key. The templates show these comments; the
+[DOI check documentation](scripts/README.md#doi-exceptions) explains the flags.
 
-  + Discipline and subdiscipline
-  
-    The following disciplines and subdisciplines are currently acknowledged:
-  
-    - Philosophy:
-  
-      * Philosophy of language
-      * Philosophy of mind
-      * Philosophy of science
-      * Metaphysics
-      * Epistemology
-  
-    - Logic:
-  
-      * Modal logic
-      * Conditional logic
-      * Relevant logic
-      * Deontic logic
-      * Epistemic logic
-      * Hyperintensional logic
-  
-    + Linguistics:
-  
-      - tbd[^2]
+Run `make test` after editing and `make all` to rebuild the deliverables.
+Checks report problems without editing the bibliography.
 
-## Core Issues
+## Checks and builds
 
-  - Exact truthmakers
-  - Inexact truthmakers
-  - Loose truthmakers
-  - Semantic equivalence
-  - Analytic containment
-  - Content
-  - Probabilities
-  - Metaphysical grounding
+| Command | Result |
+| --- | --- |
+| `make test` or `make test:all` | Run every check, continuing after failures |
+| `make test:doi` | Compare live DOI registry metadata with the bibliography |
+| `make bib` | Export `dist/tms.bib` |
+| `make yaml` | Export `dist/tms.yaml` |
+| `make json` | Export `dist/tms.json` |
+| `make plots` | Build `dist/figures/tms-frequency.pdf` |
+| `make pdf` | Build `dist/tms-bibliography.pdf` |
+| `make all` | Build all exports, the plot and the PDF |
+| `make clean` | Remove generated deliverables and temporary build files |
 
-It is difficult not to proliferate the `core issues` beyond usability.
+Each check has its own `make test:<name>` target; see
+[scripts/README.md](scripts/README.md). DOI checks need internet access. Their
+result concerns the registered title and first author; publisher website access
+is recorded separately.
 
-# Bibliographic guidelines and implementation
+Builds use Python 3.8+, Pandoc, pdfLaTeX and Biber. The TeX installation needs
+`biblatex-chicago`, Latin Modern, PGFPlots and `standalone`. Checks also use
+BibTeX, `curl` and an English word list. Python scripts use the standard library.
+Override tool paths with Make variables, for example
+`make all PYTHON=/path/to/python`.
 
-The main bibliographic database is a `biblatex`[^3] bibliography file:
-`data/tms.bib`. 
+The PDF uses Chicago author-date style and includes citation keys, links, a
+publication count and an annual frequency plot. The plot reads the JSON export
+and counts publications by their recorded year. Undated entries count toward
+the total but are omitted from the plot; pale bars mark the current year and
+later dates. YAML and JSON use CSL interchange formats; no CSL style file is
+required.
 
-For convenience, we also provide the bibliography in `CSL YAML`
-and `CSL JSON` format: `data/tms.yaml` and `data/tms.json`. However, the only
-file that's maintained by hand is `data/tms.bib`, the other two are
-automatically generated on the basis of the `biblatex` file. 
+## Files
 
-The 
-Templates for entries are provided under `templates/templates.bib`.
+```text
+data/           Maintained bibliography, search terms and citation-key renames
+templates/      Entry examples and editing instructions
+latex/          PDF and plot sources
+scripts/        Build and check scripts; shared helpers in lib/
+dist/           Generated deliverables
+build/          Temporary files and the DOI report
+```
 
-A few guidelines for entries:
+The website is the primary publication. `data/bib/tms.bib` remains as a legacy
+snapshot during its migration to `dist/tms.bib`. Builds leave the legacy file
+unchanged. The export `dist/tms.bib` is tracked for the website; other generated
+files are ignored. `make all` builds the deliverables without running tests.
 
-  - Each entry should be as complete as possible, but we aim to use only entry
-    fields that are in the intersection of the `bibtex`-specifications[^3] and the `CSL`-specifications.[^5]
-  - If a paper is not published yet, the entry gets added without the fields
-    `year`, `volume`, `issue`, `pages`, .... We want as few changes to entries as
-     possible.
-  - Each entry gets a unique cite key, which we generate by prefixing the
-    [PhilPapers](https://philpapers.org/) index name[^4] by `TMS:`, giving us,
-    e.g., `TMS:JAGTSF` for Jago's `Truthmaker Semantics for Relevant Logic`.
-  - A [doi](https://www.doi.org/) is preferred over a url, but there should, if
-    possible, always be a link to the text.
-  
-# Licensing
+## Licensing
 
-  + CSL File
+The bibliographic data is released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/);
+see [data/LICENSE](data/LICENSE). Scripts use the [MIT license](scripts/LICENSE).
+Everything else is covered by CC-BY 4.0.
 
-    The custom `CSL`-file `tms-bibliography.csl`, which is used to format the
-    bibliography, is based on `chicago-author-date` implementation for the 16th
-    edition of the `Chicago Manual of Style` by Julian Onions, Sebastian
-    Karcher, Richard Karnesky, Andrew Dunning, and Brenton M. Wiernik.[^6] Since
-    the original publication is licensed under the CC-SA-BY 3.0 license, we
-    follow suit.
+## Acknowledgements
 
-  + Biblatex file
-
-    It's unclear whether bibliographies are copyrightable, but just to be sure, we publish the data under the CC0 license. See [here](https://creativecommons.org/publicdomain/zero/1.0/) for a human-readable summary of the Legal Code in the official LICENSE.
-
-Everything else is covered by a blanket CC-BY 4.0 license.
-
-[^1]: Other disciplines are not excluded in principle, just empirically at this point.
-[^2]: Here help from competent linguists would be greatly appreciated.
-[^3]: See <https://ctan.org/pkg/biblatex?lang=en>.
-[^4]: These are generated by taking the first 3 letters of the author's last
-name, followed by the initial letters of the first 3 words of the title. E.g.,
-we have `JAGTSF` for Jago's `Truthmaker Semantics for Relevant Logic`.
-[^5]: See <https://docs.citationstyles.org/en/stable/specification.html>.
-[^6]: See <http://www.zotero.org/styles/chicago-author-date-16th-edition>
+Special thanks to Fritz Hurne for compiling an initial list of publications.

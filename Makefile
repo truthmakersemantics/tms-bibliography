@@ -1,58 +1,103 @@
-CSL_DIR     = csl
 DATA_DIR    = data
-IMG_DIR     = img
-PDF_DIR     = pdf
-PYTHON_DIR  = python
-MD_DIR      = markdown
+DIST_DIR    = dist
+BUILD_DIR   = build
+PDF_BUILD   = $(BUILD_DIR)/pdf
+PLOT_BUILD  = $(BUILD_DIR)/analysis
 
-PLOT_SCRIPT = $(PYTHON_DIR)/plot.py 
+PYTHON      ?= python3
+BIBER       ?= biber
+BIBTEX      ?= bibtex
+PDFLATEX    ?= pdflatex
+PANDOC      ?= pandoc
+CURL        ?= curl
 
-CSL_FILE   = $(CSL_DIR)/tms-bibliography.csl
+BIB_FILE    = $(DATA_DIR)/tms.bib
+BIB_EXPORT  = $(DIST_DIR)/tms.bib
+YAML_FILE   = $(DIST_DIR)/tms.yaml
+JSON_FILE   = $(DIST_DIR)/tms.json
+STATS_FILE  = $(PLOT_BUILD)/statistics.tex
+FREQ_PLOT   = $(DIST_DIR)/figures/tms-frequency.pdf
+PDF_FILE    = $(DIST_DIR)/tms-bibliography.pdf
+TEX_FLAGS   = -interaction=nonstopmode -halt-on-error -file-line-error
 
-BIB_FILE    = $(DATA_DIR)/bib/tms.bib
-YAML_FILE   = $(DATA_DIR)/yaml/tms.yaml
-JSON_FILE   = $(DATA_DIR)/json/tms.json
+all: bib yaml json plots pdf
 
-FREQ_PLOT   = $(IMG_DIR)/tms-frequency.png
+.PHONY: all bib yaml json plots pdf pdf_file test test\:all clean
+.PHONY: test\:bibtex test\:lint test\:keywords test\:keys test\:spelling test\:templates test\:doi-presence test\:doi
+.DELETE_ON_ERROR:
 
-PDF_FILE    = $(PDF_DIR)/tms-bibliography.pdf
+bib: $(BIB_EXPORT)
+yaml: $(YAML_FILE)
+json: $(JSON_FILE)
+plots: $(FREQ_PLOT)
+pdf pdf_file: $(PDF_FILE)
 
-README_FILE = README.md
+$(DIST_DIR) $(DIST_DIR)/figures $(PDF_BUILD) $(PLOT_BUILD):
+	mkdir -p "$@"
 
-PRE_FILE    = $(MD_DIR)/preamble.md
-AN_FILE		  = $(MD_DIR)/analysis.md
-ENTRIES     = $(MD_DIR)/bibliography.md
+$(BIB_EXPORT): $(BIB_FILE) Makefile | $(DIST_DIR)
+	cp "$<" "$@"
 
-all : sync pdf_file plots
+$(YAML_FILE): $(BIB_FILE) Makefile | $(DIST_DIR)
+	$(PANDOC) "$<" -s -f biblatex -t markdown -o "$@"
 
-.PHONY : sync
+$(JSON_FILE): $(BIB_FILE) Makefile | $(DIST_DIR)
+	$(PANDOC) "$<" -s -f biblatex -t csljson -o "$@"
 
-sync : $(YAML_FILE) $(JSON_FILE)
+$(STATS_FILE): $(JSON_FILE) scripts/plot.py Makefile | $(PLOT_BUILD)
+	$(PYTHON) scripts/plot.py "$<" "$@"
 
-$(YAML_FILE) : $(BIB_FILE)
-	pandoc $< -s -f biblatex -t markdown -o $@
+$(PLOT_BUILD)/frequency.pdf: $(STATS_FILE) latex/frequency.tex latex/theme.tex Makefile | $(PLOT_BUILD)
+	cp latex/theme.tex "$(PLOT_BUILD)/theme.tex"
+	cd "$(PLOT_BUILD)" && $(PDFLATEX) $(TEX_FLAGS) "$(abspath latex/frequency.tex)"
 
-$(JSON_FILE) : $(BIB_FILE)
-	pandoc $< -s -f biblatex -t csljson -o $@
+$(FREQ_PLOT): $(PLOT_BUILD)/frequency.pdf | $(DIST_DIR)/figures
+	cp "$<" "$@"
 
-.PHONY : pdf_file
+# Depend on the internal PDF too: removing build/ must trigger a fresh build,
+# even when an exported PDF remains. Directory mtimes are order-only dependencies.
+$(PDF_BUILD)/tms-bibliography.pdf: $(BIB_FILE) latex/tms-bibliography.tex latex/theme.tex $(STATS_FILE) $(FREQ_PLOT) Makefile | $(PDF_BUILD)
+	cp "$(BIB_FILE)" "$(PDF_BUILD)/tms.bib"
+	cp latex/theme.tex "$(PDF_BUILD)/theme.tex"
+	cp "$(STATS_FILE)" "$(PDF_BUILD)/statistics.tex"
+	cp "$(FREQ_PLOT)" "$(PDF_BUILD)/frequency.pdf"
+	cd "$(PDF_BUILD)" && $(PDFLATEX) $(TEX_FLAGS) "$(abspath latex/tms-bibliography.tex)"
+	cd "$(PDF_BUILD)" && $(BIBER) --noconf tms-bibliography
+	cd "$(PDF_BUILD)" && $(PDFLATEX) $(TEX_FLAGS) "$(abspath latex/tms-bibliography.tex)"
+	cd "$(PDF_BUILD)" && $(PDFLATEX) $(TEX_FLAGS) "$(abspath latex/tms-bibliography.tex)"
 
-pdf_file : $(PDF_FILE) $(YAML_FILE) $(PDF_DIR) 
+$(PDF_FILE): $(PDF_BUILD)/tms-bibliography.pdf | $(DIST_DIR)
+	cp "$<" "$@"
 
-$(PDF_DIR) :
-	@mkdir -p $(PDF_DIR)
+# Each target runs scripts/test-<name>.py over the source bibliography.
+# -k runs the remaining checks after a failure and still returns a failing status.
+test test\:all:
+	@$(MAKE) --no-print-directory -k test:bibtex test:lint test:keywords test:keys test:spelling test:templates test:doi-presence test:doi
 
-$(PDF_FILE) : $(BIB_FILE) $(README_FILE) $(CSL_FILE) $(PRE_FILE) $(AN_FILE) $(ENTRIES)
-	pandoc -s --citeproc --csl $(CSL_FILE) -o $@ $(YAML_FILE) $(PRE_FILE) $(README_FILE) $(AN_FILE) $(ENTRIES)
+test\:bibtex:
+	@BIBTEX="$(BIBTEX)" BIBER="$(BIBER)" $(PYTHON) scripts/test-bibtex.py "$(BIB_FILE)"
 
-.PHONY : plots
+test\:lint:
+	@BIBER="$(BIBER)" $(PYTHON) scripts/test-lint.py "$(BIB_FILE)"
 
-plots : $(FREQ_PLOT)
+test\:keywords:
+	@BIBER="$(BIBER)" $(PYTHON) scripts/test-keywords.py "$(BIB_FILE)"
 
-$(FREQ_PLOT) : | $(JSON_FILE)
-	python $(PLOT_SCRIPT)
+test\:keys:
+	@BIBER="$(BIBER)" $(PYTHON) scripts/test-keys.py "$(BIB_FILE)"
 
-.PHONY : clean
-clean :
-	rm $(YAML_FILE) $(JSON_FILE) $(PDF_FILE)
+test\:spelling:
+	@BIBER="$(BIBER)" $(PYTHON) scripts/test-spelling.py "$(BIB_FILE)"
 
+test\:templates:
+	@BIBER="$(BIBER)" $(PYTHON) scripts/test-templates.py "$(BIB_FILE)"
+
+test\:doi-presence:
+	@BIBER="$(BIBER)" $(PYTHON) scripts/test-doi-presence.py "$(BIB_FILE)"
+
+test\:doi:
+	@PANDOC="$(PANDOC)" CURL="$(CURL)" $(PYTHON) scripts/test-doi.py "$(BIB_FILE)" --report "$(BUILD_DIR)/tests/doi-report.tsv" $(DOI_FLAGS)
+
+clean:
+	rm -f "$(BIB_EXPORT)" "$(YAML_FILE)" "$(JSON_FILE)" "$(PDF_FILE)" "$(FREQ_PLOT)"
+	rm -rf "$(PDF_BUILD)" "$(PLOT_BUILD)" "$(BUILD_DIR)/tests"
