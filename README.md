@@ -49,20 +49,15 @@ An inaccessible index or a capped search is a coverage gap, not a negative resul
 
 ## Subject classifications
 
-Entries use `keywords` to record disciplines, subdisciplines and core issues.
+The PDF shows each entry's `keywords` on a separate line. The color key on the
+first page distinguishes disciplines, areas, logics, topics, frameworks and
+types of contribution. For example, `logic` names a discipline, `modal logic`
+names a logical system and `modality` names a topic.
 
-| Discipline | Subdisciplines |
-| --- | --- |
-| Philosophy | Philosophy of language, mind and science; metaphysics; epistemology |
-| Logic | Modal, conditional, relevant, deontic, epistemic and hyperintensional logic |
-| Linguistics | Subdisciplines remain to be defined; contributions are welcome |
-
-Core issues include exact, inexact and loose truthmakers; semantic equivalence;
-analytic containment; content; probabilities; and metaphysical grounding.
-The proposed replacement vocabulary is in [data/keywords.csv](data/keywords.csv),
-with [tagging instructions](templates/keywords.md). It separates disciplines,
-areas, logics, topics, frameworks and contributions. The existing tags remain
-in use until the keyword patch has been reviewed.
+[data/keywords.csv](data/keywords.csv) lists the labels and their aliases.
+Aliases take the color of their preferred label. The PDF preserves the wording
+and order of the keywords in each entry. See the
+[tagging guide](templates/keywords.md) when choosing keywords.
 
 ## Contributing
 
@@ -100,17 +95,17 @@ result concerns the registered title and first author; publisher website access
 is recorded separately.
 
 Builds use Python 3.8+, Pandoc, pdfLaTeX and Biber. The TeX installation needs
-`biblatex-chicago`, Latin Modern, PGFPlots and `standalone`. Checks also use
-BibTeX, `curl` and an English word list. Python scripts use the standard library.
-Override tool paths with Make variables, for example
+`biblatex-chicago`, Latin Modern, PGFPlots, `standalone` and `tcolorbox`.
+Checks also use BibTeX, `curl` and an English word list. Python scripts use
+the standard library. Override tool paths with Make variables, for example
 `make all PYTHON=/path/to/python`.
 
-The PDF uses Chicago author-date style and includes citation keys, links, a
-publication count and an annual frequency plot. The plot reads the JSON export
-and counts publications by their recorded year. Undated entries count toward
-the total but are omitted from the plot; pale bars mark the current year and
-later dates. YAML and JSON use CSL interchange formats; no CSL style file is
-required.
+The PDF uses Chicago author-date style and includes citation keys, links,
+keywords, a publication count and an annual frequency plot. The plot reads
+the JSON export and counts publications by their recorded year. Undated
+entries count toward the total but are omitted from the plot. Pale bars mark
+the current year and later dates. YAML and JSON use CSL interchange formats.
+No CSL style file is required.
 
 ## Files
 

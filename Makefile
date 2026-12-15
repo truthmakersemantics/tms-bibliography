@@ -16,6 +16,7 @@ BIB_EXPORT  = $(DIST_DIR)/tms.bib
 YAML_FILE   = $(DIST_DIR)/tms.yaml
 JSON_FILE   = $(DIST_DIR)/tms.json
 STATS_FILE  = $(PLOT_BUILD)/statistics.tex
+KEYWORD_MAP = $(PDF_BUILD)/keywords.tex
 FREQ_PLOT   = $(DIST_DIR)/figures/tms-frequency.pdf
 PDF_FILE    = $(DIST_DIR)/tms-bibliography.pdf
 TEX_FLAGS   = -interaction=nonstopmode -halt-on-error -file-line-error
@@ -54,9 +55,12 @@ $(PLOT_BUILD)/frequency.pdf: $(STATS_FILE) latex/frequency.tex latex/theme.tex M
 $(FREQ_PLOT): $(PLOT_BUILD)/frequency.pdf | $(DIST_DIR)/figures
 	cp "$<" "$@"
 
+$(KEYWORD_MAP): $(DATA_DIR)/keywords.csv scripts/keywords.py Makefile | $(PDF_BUILD)
+	$(PYTHON) scripts/keywords.py "$<" > "$@"
+
 # Depend on the internal PDF too: removing build/ must trigger a fresh build,
 # even when an exported PDF remains. Directory mtimes are order-only dependencies.
-$(PDF_BUILD)/tms-bibliography.pdf: $(BIB_FILE) latex/tms-bibliography.tex latex/theme.tex $(STATS_FILE) $(FREQ_PLOT) Makefile | $(PDF_BUILD)
+$(PDF_BUILD)/tms-bibliography.pdf: $(BIB_FILE) latex/tms-bibliography.tex latex/theme.tex $(KEYWORD_MAP) $(STATS_FILE) $(FREQ_PLOT) Makefile | $(PDF_BUILD)
 	cp "$(BIB_FILE)" "$(PDF_BUILD)/tms.bib"
 	cp latex/theme.tex "$(PDF_BUILD)/theme.tex"
 	cp "$(STATS_FILE)" "$(PDF_BUILD)/statistics.tex"

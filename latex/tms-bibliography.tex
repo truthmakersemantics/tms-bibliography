@@ -4,6 +4,7 @@
 \usepackage{csquotes}
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx}
+\usepackage{tcolorbox}
 \usepackage[
   authordate,
   backend=biber,
@@ -28,6 +29,49 @@
 \setlength{\emergencystretch}{2em}
 \DeclareFieldFormat{eid}{Article~#1}
 \DefineBibliographyStrings{english}{mathesis={Master's thesis}}
+
+% The key and the entries share the same six styles.
+\colorlet{ThemePlum}{ThemeBlue!50!ThemeRed}
+\tcbset{
+  keyword/discipline/.style={coltext=white, colback=ThemeBlue},
+  keyword/area/.style={coltext=ThemeGreen, colback=ThemeGreen!14},
+  keyword/logic/.style={coltext=ThemePlum, colback=ThemePlum!14},
+  keyword/topic/.style={coltext=ThemeMuted, colback=ThemeMuted!10},
+  keyword/framework/.style={coltext=ThemeBlue, colback=ThemePale},
+  keyword/contribution/.style={coltext=ThemeRed, colback=ThemeRed!12},
+  keyword/unknown/.style={coltext=ThemeMuted, colback=white},
+}
+\newtcbox{\KeywordBox}[1]{on line, frame empty, boxrule=0pt, boxsep=0pt, arc=2pt,
+  left=3.5pt, right=3.5pt, top=0pt, bottom=0pt,
+  fontupper=\footnotesize\sffamily, before upper=\strut, keyword/#1}
+
+\ExplSyntaxOn
+% Typeset each label once, including aliases with their original wording.
+\NewDocumentCommand{\DeclareKeyword}{mm}{
+  \box_new:c {g_tms_keyword_#1_box}
+  \hbox_gset:cn {g_tms_keyword_#1_box} {\KeywordBox{#2}{#1}}
+}
+\cs_new_protected:Nn \tms_print_keyword:n {
+  \box_if_exist:cTF {g_tms_keyword_#1_box}
+    {\box_use:c {g_tms_keyword_#1_box}}
+    {\PackageWarning{tms}{Unknown~keyword~'#1'~in~\thefield{entrykey}}
+     \KeywordBox{unknown}{#1}}
+}
+% Allow wrapping between boxes, keeping the final pair together.
+\seq_new:N \l_tms_keywords_seq
+\DeclareFieldFormat{keywords}{
+  \seq_clear:N \l_tms_keywords_seq
+  \clist_map_inline:nn {#1}
+    {\seq_put_right:Nn \l_tms_keywords_seq {\tms_print_keyword:n {##1}}}
+  \seq_use:Nnnn \l_tms_keywords_seq {\nobreakspace} {\space} {\nobreakspace}
+}
+\ExplSyntaxOff
+% Keep Chicago's punctuation and the entry's hanging indent and page protection.
+\renewbibmacro*{finentry}{%
+  \finentry
+  \iffieldundef{keywords}{}{\newline\printfield{keywords}}%
+}
+
 \AtBeginBibliography{\raggedright\interlinepenalty=10000\relax}
 \AtEveryBibitem{%
   \iffieldundef{doi}{}{\clearfield{url}\clearfield{urldate}}%
@@ -36,6 +80,7 @@
 }
 
 \begin{document}
+\input{keywords.tex}
 \noindent{\large\ttfamily\color{ThemeBlue}tms.bib}\par
 \smallskip
 \noindent{\LARGE Truthmaker Semantics Bibliography}\par
@@ -57,7 +102,14 @@ Counts by the publication year recorded in this bibliography.
 \fi
 \par}
 \bigskip
-\noindent{\Large Bibliography}\par
+\noindent{\Large Bibliography}\hfill
+{\small\color{ThemeMuted}Keywords}\enspace
+\KeywordBox{discipline}{Discipline}
+\KeywordBox{area}{Area}
+\KeywordBox{logic}{Logic}
+\KeywordBox{topic}{Topic}
+\KeywordBox{framework}{Framework}
+\KeywordBox{contribution}{Contribution}\par
 \medskip
 \nocite{*}
 \printbibliography[heading=none]
