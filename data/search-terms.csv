@@ -1,9 +1,38 @@
-truthmaker semantics,
-truth-maker semantics,
-truth maker semantics,
-truthmaking semantics,
-truth-making semantics,
-exact truthmakers,
-exact truthmaker semantics,
-exact truth-maker semantics,
-exact verifiers
+term,scope,context
+truthmaker semantics,core,
+truth-maker semantics,core,
+truth maker semantics,core,
+truthmaking semantics,core,
+truth-making semantics,core,
+truth making semantics,core,
+semantics of truthmaking,core,
+exact truthmakers,core,
+exact truthmaker semantics,core,
+exact truth-maker semantics,core,
+exact verifiers,core,truthmaker
+exact entailment,core,
+exact equivalence,related,logic
+exact truthmaking,core,
+exact truth-making,core,
+truthmaker content,core,
+truth-maker content,core,
+exact verification,related,truthmaker
+exact falsification,related,truthmaker
+exact semantics,related,truthmaker
+inexact truthmaking,related,
+inexact truthmakers,related,
+loose truthmaking,related,
+truthmaker conditions,related,
+state space semantics,related,truthmaker
+state-space semantics,related,truthmaker
+semilattice semantics,related,truthmaker
+analytic containment,related,logic
+factual equivalence,related,logic
+ground-theoretic content,related,
+Angellic content,related,
+HYPE,related,hyperintensional
+negative individuals,related,truthmaker
+subject matter,related,truthmaker
+truthmaker logic,related,
+truthmaker expressivism,related,
+satisfaction conditions,related,truthmaker

@@ -8,6 +8,8 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
+from .test_output import result as test_result
+
 
 def entries(path, reject_duplicate_fields=False, comments=None):
     """Read fields after Biber validates syntax; do not emulate its data model.
@@ -156,12 +158,13 @@ def read_bib(path, validate=False):
                 raise ValueError('bibliography has no entries')
             return records, result.stdout
         except (OSError, ValueError) as error:
-            raise SystemExit(f'FAIL {path}: {error}')
+            test_result(False, f'{path}: {error}')
+            raise SystemExit(1)
 
 
 def report(name, problems, count):
     problems = list(problems)
-    print(f"{'FAIL' if problems else 'PASS'} {name}: {count} entries")
+    test_result(not problems, f'{name}: {count} entries')
     for problem in problems:
         print(f'  {problem}')
     return int(bool(problems))

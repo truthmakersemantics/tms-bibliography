@@ -5,6 +5,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from lib.bibliography import arguments, entries, read_bib, report, plain, fingerprint
+from lib.test_output import result
 
 
 def duplicates(records):
@@ -48,4 +49,5 @@ if __name__ == "__main__":
         count = len(list(entries(args.bib)))
         sys.exit(report("lint", lint(args.bib), count))
     except (OSError, ValueError) as error:
-        sys.exit(f"FAIL lint: {error}")
+        result(False, f'lint: {error}')
+        sys.exit(1)

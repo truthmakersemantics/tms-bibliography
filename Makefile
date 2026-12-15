@@ -22,7 +22,7 @@ TEX_FLAGS   = -interaction=nonstopmode -halt-on-error -file-line-error
 
 all: bib yaml json plots pdf
 
-.PHONY: all bib yaml json plots pdf pdf_file test test\:all clean
+.PHONY: all bib yaml json plots pdf pdf_file test tests test\:all clean
 .PHONY: test\:bibtex test\:lint test\:keywords test\:keys test\:spelling test\:templates test\:doi-presence test\:doi
 .DELETE_ON_ERROR:
 
@@ -70,9 +70,9 @@ $(PDF_FILE): $(PDF_BUILD)/tms-bibliography.pdf | $(DIST_DIR)
 	cp "$<" "$@"
 
 # Each target runs scripts/test-<name>.py over the source bibliography.
-# -k runs the remaining checks after a failure and still returns a failing status.
-test test\:all:
-	@$(MAKE) --no-print-directory -k test:bibtex test:lint test:keywords test:keys test:spelling test:templates test:doi-presence test:doi
+# The runner displays progress and continues after failures.
+test tests test\:all:
+	@$(PYTHON) scripts/test-all.py --make "$(MAKE)"
 
 test\:bibtex:
 	@BIBTEX="$(BIBTEX)" BIBER="$(BIBER)" $(PYTHON) scripts/test-bibtex.py "$(BIB_FILE)"

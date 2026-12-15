@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from lib.doi_policy import doi_policy
+from lib.test_output import progress, result
 
 USER_AGENT = 'tms-bibliography-check/1.0 (https://truthmakersemantics.github.io/publications/)'
 CSL = 'application/vnd.citationstyles.csl+json'
@@ -29,6 +30,20 @@ def normalized(value):
         'ł': 'l', 'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ð': 'd', 'þ': 'th',
     }))
     return ''.join(char for char in unicodedata.normalize('NFKD', value) if char.isalnum())
+
+
+def full_title(entry):
+    # Crossref can supply subtitles separately, including in its CSL export.
+    parts = []
+    for field in ('title', 'subtitle'):
+        value = entry.get(field) or ''
+        if isinstance(value, list):
+            value = value[0] if value else ''
+        parts.append(value.strip())
+    title, subtitle = parts
+    if subtitle and not normalized(title).endswith(normalized(subtitle)):
+        return ': '.join(part for part in parts if part)
+    return title
 
 
 def first_author(entry):
@@ -95,15 +110,14 @@ def assess(entry, policy, landing, metadata, response):
         landing_status = 'UNAVAILABLE'
     else:
         landing_status = 'OK'
+    bib_title = full_title(entry)
     registry_title, registry_author = '', ''
     if metadata:
-        registry_title = metadata.get('title', '')
-        if isinstance(registry_title, list):
-            registry_title = registry_title[0] if registry_title else ''
+        registry_title = full_title(metadata)
         registry_author = first_author(metadata)
-        if normalized(entry.get('title', '')) != normalized(registry_title):
+        if normalized(bib_title) != normalized(registry_title):
             status = 'FAIL'
-            notes.append(f'title mismatch: bib={entry.get("title", "")!r}; registry={registry_title!r}')
+            notes.append(f'title mismatch: bib={bib_title!r}; registry={registry_title!r}')
         if entry.get('author') and family_name(first_author(entry)) != family_name(registry_author):
             comparison = f'bib={first_author(entry)!r}; registry={registry_author!r}'
             if policy.get('skip-author'):
@@ -126,7 +140,7 @@ def assess(entry, policy, landing, metadata, response):
     return dict(key=entry['id'], doi=entry['DOI'], status=status,
                 landing_status=landing_status, landing_http=code, landing_url=destination,
                 landing_error=landing['error'], registry_http=response['status'],
-                registry_url=response['url'], bib_title=entry.get('title', ''),
+                registry_url=response['url'], bib_title=bib_title,
                 registry_title=registry_title, bib_author=first_author(entry),
                 registry_author=registry_author, notes='; '.join(notes),
                 checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -143,20 +157,21 @@ def main():
     _, policies, problems = doi_policy(args.bib)
     if problems:
         for problem in problems:
-            print('FAIL ' + problem)
+            result(False, 'doi: ' + problem)
         return 1
     export = subprocess.run([os.environ.get('PANDOC', 'pandoc'), str(args.bib),
                              '-f', 'biblatex', '-t', 'csljson'],
                             capture_output=True, encoding='utf-8', check=True)
     records = json.loads(export.stdout)
     if not records:
-        sys.exit('FAIL: bibliography has no entries')
+        result(False, 'doi: bibliography has no entries')
+        return 1
     # Remove the previous report so an interrupted/offline run cannot appear current.
     if args.report.exists():
         args.report.unlink()
     connection = request('https://doi.org/', 'text/html', args.timeout)
     if connection['status'] == 0:
-        print('INCOMPLETE: cannot run DOI checks; doi.org is unreachable. ' + connection['error'])
+        result(False, 'doi: INCOMPLETE; doi.org is unreachable. ' + connection['error'])
         return 2
     results = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -170,11 +185,11 @@ def main():
                     notes='no DOI: ' + policies[entry['id']]['no-doi'],
                     checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds'))
         print(f'Checking {len(pending)} DOIs live; {len(results)} confirmed without a DOI.', flush=True)
+        progress(0, len(pending), 'DOIs checked')
         for index, future in enumerate(as_completed(pending), 1):
             entry = pending[future]
             results[entry['id']] = assess(entry, policies[entry['id']], *future.result())
-            if index % 20 == 0 or index == len(pending):
-                print(f'  {index}/{len(pending)} checked', flush=True)
+            progress(index, len(pending), 'DOIs checked')
     args.report.parent.mkdir(parents=True, exist_ok=True)
     fields = ['key', 'doi', 'status', 'landing_status', 'landing_http', 'landing_url',
               'landing_error', 'registry_http', 'registry_url', 'bib_title',
@@ -187,8 +202,8 @@ def main():
     for entry in records:
         row = results[entry['id']]
         if row['status'] in {'FAIL', 'INCOMPLETE'}:
-            print(f"{row['status']} {row['key']}: {row['notes']}")
-    print('DOIs: ' + ', '.join(f'{counts[name]} {name}'
+            result(False, f"{row['status']} {row['key']}: {row['notes']}")
+    result(not (counts['FAIL'] or counts['INCOMPLETE']), 'doi: ' + ', '.join(f'{counts[name]} {name}'
           for name in ('PASS', 'REVIEWED', 'FAIL', 'INCOMPLETE', 'SKIP')))
     pages = Counter(row.get('landing_status') for row in results.values())
     print('Website access (informational): ' + ', '.join(f'{pages[name]} {name}'
@@ -201,4 +216,6 @@ if __name__ == '__main__':
     try:
         sys.exit(main())
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        sys.exit(f'FAIL doi: {error}')
+        print()
+        result(False, f'doi: {error}')
+        sys.exit(1)

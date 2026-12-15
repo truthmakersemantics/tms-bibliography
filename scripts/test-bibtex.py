@@ -9,6 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 from lib.bibliography import arguments, read_bib, report
+from lib.test_output import result
 
 
 def classic_syntax(path):
@@ -58,4 +59,5 @@ if __name__ == "__main__":
         problems = list(classic_syntax(args.bib)) + list(validation(records, log))
         sys.exit(report("bibtex", problems, len(records)))
     except (OSError, ValueError) as error:
-        sys.exit(f'FAIL bibtex: {error}')
+        result(False, f'bibtex: {error}')
+        sys.exit(1)

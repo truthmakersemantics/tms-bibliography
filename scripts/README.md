@@ -1,8 +1,13 @@
 # Bibliography checks
 
-Each `scripts/test-<name>.py` checks every entry in `data/tms.bib` and has a
-matching `make test:<name>` target. Run `make test` or `make test:all` for all
-checks. Failures do not stop the remaining checks from running.
+Each check has a `scripts/test-<name>.py` script and a matching
+`make test:<name>` target. Run `make test`, `make tests` or `make test:all` for
+all checks. `test-all.py` runs the targets in order and shows progress.
+Failures do not stop the remaining checks from running.
+
+Results use green ✓ marks for success and red ✗ marks for failure. DOI checks
+show a progress bar as requests finish. Redirected output uses plain symbols
+and periodic progress lines. Set `NO_COLOR=1` to disable terminal colors.
 
 | Target | Script | Checks |
 | --- | --- | --- |
@@ -50,7 +55,8 @@ when the publisher blocks the first request. A publisher's 403 response therefor
 does not prevent the title and author from matching.
 
 The test result comes from comparing the registered title and first author's
-surname with the bibliography. Case, punctuation, markup and accents are ignored.
+surname with the bibliography. Separately supplied subtitles are included unless
+already part of the title. Case, punctuation, markup and accents are ignored.
 Publication years are not compared because online and issue dates can differ.
 A match checks these fields; it does not verify every bibliographic detail.
 
@@ -95,3 +101,10 @@ Keep these blocks outside entries. The key determines which entry they apply
 to, even after reordering; a comment naming a nonexistent key fails the check.
 They add no bibliographic fields or printed notes. Classic BibTeX does not
 accept `%` comments between fields inside an entry.
+
+## Literature searches
+
+`search-literature.py` searches public bibliographic APIs and caches responses.
+It writes candidates to a separate BibTeX file for review. See
+[searching.md](searching.md) for commands, matching rules and coverage limits.
+It is independent of the bibliography tests and runs only when requested.

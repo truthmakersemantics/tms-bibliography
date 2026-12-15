@@ -11,31 +11,41 @@ bibliography and BibLaTeX, YAML and JSON exports.
 
 ## Inclusion
 
-An entry should be:
+To qualify, a work should:
 
-1. Published or accepted for publication, for example in a peer-reviewed
+1. Be published or accepted for publication, for example in a peer-reviewed
    journal, as a book with a reputable publisher, or as a thesis in a university
    repository.
-2. In English.
-3. About truthmaker semantics or its uses in logic, philosophy or linguistics.
+2. Be in English.
+3. Include a discussion of truthmaker semantics: its foundations, formal
+   properties, applications, comparisons with other approaches, or criticisms.
 
-The third criterion defines the topic. Work on truthmaker metaphysics belongs
-here when it also concerns truthmaker semantics. Borderline cases require
-editorial judgment; we aim to be inclusive.
+We aim for comprehensive coverage of exact truthmaker semantics and inclusive
+coverage of directly related approaches, including inexact truthmaking and
+historical versions of the semantics. A work need not endorse truthmaker
+semantics to qualify. Earlier work may qualify without using the current name.
+Work on truthmaker metaphysics, grounding, relevance or hyperintensionality
+belongs here when it discusses the semantics. A citation or shared terminology
+alone is not enough. Borderline cases require editorial judgment.
 
 ## How the bibliography is compiled
 
-We have searched [Google Scholar](https://scholar.google.com/),
+Search sources include [Google Scholar](https://scholar.google.com/),
 [Semantic Scholar](https://www.semanticscholar.org/),
+[PhilPapers](https://philpapers.org/browse/truthmaker-semantics),
+[OpenAlex](https://openalex.org/), [Crossref](https://search.crossref.org/),
 [Connected Papers](https://www.connectedpapers.com/),
 [Scopus](https://www.scopus.com/) and
-[Web of Science](https://www.webofknowledge.com/) using the terms in
+[Web of Science](https://www.webofknowledge.com/). Search vocabulary is in
 [data/search-terms.csv](data/search-terms.csv). We also follow references and
 suggestions from researchers.
 
 We assess relevance from the content of each work. A typical indication of
 exact truthmaker semantics is a clause for conjunction using fusions.
-A more systematic search and update process remains to be developed.
+The [cached search prototype](scripts/searching.md) queries public APIs and
+writes potential additions to a separate review file. Database results still
+need checks for relevance, publication status, metadata and duplicate versions.
+An inaccessible index or a capped search is a coverage gap, not a negative result.
 
 ## Subject classifications
 
@@ -49,7 +59,10 @@ Entries use `keywords` to record disciplines, subdisciplines and core issues.
 
 Core issues include exact, inexact and loose truthmakers; semantic equivalence;
 analytic containment; content; probabilities; and metaphysical grounding.
-Keep the vocabulary small enough to be useful.
+The proposed replacement vocabulary is in [data/keywords.csv](data/keywords.csv),
+with [tagging instructions](templates/keywords.md). It separates disciplines,
+areas, logics, topics, frameworks and contributions. The existing tags remain
+in use until the keyword patch has been reviewed.
 
 ## Contributing
 
@@ -71,7 +84,7 @@ Checks report problems without editing the bibliography.
 
 | Command | Result |
 | --- | --- |
-| `make test` or `make test:all` | Run every check, continuing after failures |
+| `make test`, `make tests` or `make test:all` | Run every check, continuing after failures |
 | `make test:doi` | Compare live DOI registry metadata with the bibliography |
 | `make bib` | Export `dist/tms.bib` |
 | `make yaml` | Export `dist/tms.yaml` |
