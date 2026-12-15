@@ -1,5 +1,5 @@
 # Legacy website snapshot
 
-`data/bib/tms.bib` stays in place during the website migration. Builds leave it
-unchanged. Edit [../tms.bib](../tms.bib), then run `make bib` or `make all` to
-export the maintained bibliography to `dist/tms.bib`, the new website path.
+`data/bib/tms.bib` is a frozen snapshot kept for older links. Builds leave it
+unchanged. Use [data/tms.bib](../tms.bib) for edits and new links, including
+the website's BibBase feed.

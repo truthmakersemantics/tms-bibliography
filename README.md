@@ -118,10 +118,13 @@ dist/           Generated deliverables
 build/          Temporary files and the DOI report
 ```
 
-The website is the primary publication. `data/bib/tms.bib` remains as a legacy
-snapshot during its migration to `dist/tms.bib`. Builds leave the legacy file
-unchanged. The export `dist/tms.bib` is tracked for the website; other generated
-files are ignored. `make all` builds the deliverables without running tests.
+The [publications page](https://truthmakersemantics.github.io/publications/)
+reads the maintained bibliography directly from [data/tms.bib](data/tms.bib)
+on the `main` branch. The [legacy snapshot](data/bib/README.md) remains
+available for older links.
+
+`make all` builds the deliverables locally without running tests. Git ignores
+`build/` and `dist/`, including the copy of the bibliography in `dist/tms.bib`.
 
 ## Licensing
 

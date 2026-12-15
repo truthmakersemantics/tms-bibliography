@@ -1,4 +1,3 @@
 /build/
-/dist/*
-!/dist/tms.bib
+/dist/
 __pycache__/
