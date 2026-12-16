@@ -15,6 +15,7 @@ BIB_FILE    = $(DATA_DIR)/tms.bib
 BIB_EXPORT  = $(DIST_DIR)/tms.bib
 YAML_FILE   = $(DIST_DIR)/tms.yaml
 JSON_FILE   = $(DIST_DIR)/tms.json
+WEB_FILE    = $(DIST_DIR)/publications.json
 STATS_FILE  = $(PLOT_BUILD)/statistics.tex
 KEYWORD_MAP = $(PDF_BUILD)/keywords.tex
 FREQ_PLOT   = $(DIST_DIR)/figures/tms-frequency.pdf
@@ -23,7 +24,7 @@ TEX_FLAGS   = -interaction=nonstopmode -halt-on-error -file-line-error
 
 all: bib yaml json plots pdf
 
-.PHONY: all bib yaml json plots pdf pdf_file test tests test\:all clean
+.PHONY: all bib yaml json plots pdf pdf_file web test tests test\:all clean
 .PHONY: test\:bibtex test\:lint test\:keywords test\:keys test\:spelling test\:templates test\:doi-presence test\:doi
 .DELETE_ON_ERROR:
 
@@ -32,6 +33,10 @@ yaml: $(YAML_FILE)
 json: $(JSON_FILE)
 plots: $(FREQ_PLOT)
 pdf pdf_file: $(PDF_FILE)
+
+# Recompute addition dates even if only the Git history changed.
+web: $(PDF_FILE) $(JSON_FILE)
+	BIBER="$(BIBER)" $(PYTHON) scripts/publications.py "$(JSON_FILE)" "$(WEB_FILE)"
 
 $(DIST_DIR) $(DIST_DIR)/figures $(PDF_BUILD) $(PLOT_BUILD):
 	mkdir -p "$@"
@@ -103,5 +108,5 @@ test\:doi:
 	@PANDOC="$(PANDOC)" CURL="$(CURL)" $(PYTHON) scripts/test-doi.py "$(BIB_FILE)" --report "$(BUILD_DIR)/tests/doi-report.tsv" $(DOI_FLAGS)
 
 clean:
-	rm -f "$(BIB_EXPORT)" "$(YAML_FILE)" "$(JSON_FILE)" "$(PDF_FILE)" "$(FREQ_PLOT)"
+	rm -f "$(BIB_EXPORT)" "$(YAML_FILE)" "$(JSON_FILE)" "$(WEB_FILE)" "$(PDF_FILE)" "$(FREQ_PLOT)"
 	rm -rf "$(PDF_BUILD)" "$(PLOT_BUILD)" "$(BUILD_DIR)/tests"
