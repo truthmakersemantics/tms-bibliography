@@ -4,7 +4,8 @@ Copy one example from [templates.bib](templates.bib) into `data/tms.bib`.
 Replace its key using [citation-keys.md](citation-keys.md), fill the placeholders,
 and remove unavailable optional fields. Each `% Required type:` comment lists
 fields that `make test:templates` checks. Include other details when known.
-The [project README](../README.md) defines inclusion and subject classifications.
+See the [inclusion criteria and subject classifications](../docs/scope.md)
+when deciding which works and keywords to include.
 
 Use `book` for an authored book and `collection` for an edited volume.
 For individual contributions, use `inbook`, `incollection` or `inproceedings`,
@@ -36,5 +37,5 @@ details that have not been assigned. For an accepted but undated item, use
 `pubstate = {inpress}` and omit the year. Update the record when final details
 are available.
 
-Run `make test` and `make all`. Individual checks are listed in
-[scripts/README.md](../scripts/README.md).
+Run `make test` and `make all`. See the [build guide](../docs/build.md) for
+requirements and the [check reference](../scripts/README.md) for individual tests.

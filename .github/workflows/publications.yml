@@ -1,0 +1,28 @@
+name: Rebuild the publications site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a build of the website's main branch
+        env:
+          WEBSITE_ACTIONS_TOKEN: ${{ secrets.WEBSITE_ACTIONS_TOKEN }}
+        run: |
+          if [[ -z "$WEBSITE_ACTIONS_TOKEN" ]]; then
+            echo "::warning::No WEBSITE_ACTIONS_TOKEN set. Run the website workflow manually or see docs/website.md for automatic builds."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $WEBSITE_ACTIONS_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            -d '{"ref":"main"}' \
+            "$GITHUB_API_URL/repos/truthmakersemantics/truthmakersemantics.github.io/actions/workflows/build-and-deploy.yaml/dispatches"
