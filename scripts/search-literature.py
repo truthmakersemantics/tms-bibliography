@@ -20,7 +20,7 @@ from lib.bibliography import read_bib, plain
 from lib.citation_keys import ascii_text, key_base
 
 PROVIDERS = ('crossref', 'semantic-scholar', 'openalex')
-USER_AGENT = 'tms-bibliography-discovery/0.1 (https://truthmakersemantics.github.io/)'
+USER_AGENT = 'tms-bibliography-discovery/0.1 (https://truthmakersemantics.xyz/)'
 
 
 def clean(value):

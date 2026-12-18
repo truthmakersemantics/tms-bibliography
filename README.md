@@ -4,8 +4,8 @@ We aim to cover every English-language publication on truthmaker semantics
 in logic, philosophy, linguistics and related fields. We welcome submissions
 and corrections.
 
-[Browse and search](https://truthmakersemantics.github.io/publications/) ·
-[Download the PDF](https://truthmakersemantics.github.io/publications/tms-bibliography.pdf) ·
+[Browse and search](https://truthmakersemantics.xyz/publications/) ·
+[Download the PDF](https://truthmakersemantics.xyz/publications/tms-bibliography.pdf) ·
 [Get the BibLaTeX database](data/tms.bib)
 
 ## Contributing

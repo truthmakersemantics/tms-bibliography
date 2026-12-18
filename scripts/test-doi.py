@@ -20,7 +20,7 @@ from urllib.parse import quote, urlsplit
 from lib.doi_policy import doi_policy
 from lib.test_output import progress, result
 
-USER_AGENT = 'tms-bibliography-check/1.0 (https://truthmakersemantics.github.io/publications/)'
+USER_AGENT = 'tms-bibliography-check/1.0 (https://truthmakersemantics.xyz/publications/)'
 CSL = 'application/vnd.citationstyles.csl+json'
 
 

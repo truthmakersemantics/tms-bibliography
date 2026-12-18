@@ -2,7 +2,7 @@
 
 The [website](https://github.com/truthmakersemantics/truthmakersemantics.github.io)
 builds the publication list and PDF together from this repository's `main`
-branch. Each deployment replaces the [PDF](https://truthmakersemantics.github.io/publications/tms-bibliography.pdf)
+branch. Each deployment replaces the [PDF](https://truthmakersemantics.xyz/publications/tms-bibliography.pdf)
 at the same address. The build creates no releases or tags.
 
 ## Manual rebuild
